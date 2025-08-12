@@ -1,0 +1,80 @@
+/* Custom CSS for The Gastronomy Hub */
+
+/* Ensure body uses Inter font, defined in HTML head */
+body {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+/* Base styles for sections to ensure consistent padding and margins */
+section {
+    padding: 4rem 1rem; /* Default padding for all sections */
+}
+
+/* Specific styles for the header and navigation */
+header {
+    /* Tailwind classes handle most of this, but adding a z-index for sticky header */
+    z-index: 50;
+}
+
+/* Mobile navigation specific styles */
+#main-nav.hidden {
+    display: none;
+}
+
+#main-nav.flex {
+    display: flex;
+}
+
+@media (min-width: 1024px) { /* Tailwind's 'lg' breakpoint */
+    #main-nav {
+        display: flex !important; /* Override hidden for desktop */
+        flex-direction: row;
+        width: auto;
+        margin-top: 0;
+    }
+}
+
+/* Hero section overlay and text styling for better readability */
+#home .absolute {
+    background-color: rgba(0, 0, 0, 0.6); /* Darker overlay for text contrast */
+}
+
+#home h1 {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Text shadow for hero title */
+}
+
+#home p {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /* Text shadow for hero subtitle */
+}
+
+/* General styling for interactive elements (buttons, links) */
+a, button {
+    transition: all 0.3s ease-in-out; /* Smooth transitions for hover effects */
+}
+
+/* Menu item specific styles */
+.menu-item-card {
+    border-bottom: 4px solid var(--orange-500); /* Highlight for menu cards */
+}
+
+.menu-item-card:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Enhanced shadow */
+}
+
+/* Form input focus styles */
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #f97316; /* Orange-500 */
+    box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.5); /* Ring effect */
+}
+
+/* Footer social icons */
+footer svg {
+    transition: color 0.3s ease-in-out;
+}
+
+footer a:hover svg {
+    color: #f97316; /* Orange-500 on hover */
+}
